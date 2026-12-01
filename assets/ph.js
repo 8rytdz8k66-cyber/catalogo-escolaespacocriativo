@@ -27,7 +27,8 @@
       disable_session_recording: true,
       persistence: 'sessionStorage',
       person_profiles: 'identified_only',
-      before_send: function (e) { if (window.__phTeste) window.__phTeste.push(e); return e; },
+      /* Em teste automatizado (window.__phTeste definido), guarda o evento e não envia nada. */
+      before_send: function (e) { if (window.__phTeste) { window.__phTeste.push(e); return null; } return e; },
       loaded: function () {
         pronto = true;
         fila.forEach(function (f) { window.posthog.capture(f[0], f[1]); });
