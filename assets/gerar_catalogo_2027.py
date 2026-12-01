@@ -645,7 +645,7 @@ footer .slogan{font-family:var(--script);color:var(--amarelo);font-size:clamp(32
     if(idade)m.push('*Idade da criança:* '+idade);
     m.push('*Melhor período para visitar:* '+per);
     var url='https://wa.me/'+num+'?text='+encodeURIComponent(m.join('\n'));
-    window.open(url,'_blank','noopener')||(location.href=url);
+    var w=window.open(url,'_blank'); if(w){try{w.opener=null;}catch(_){}}else location.href=url;
   });
 
   /* Eli */

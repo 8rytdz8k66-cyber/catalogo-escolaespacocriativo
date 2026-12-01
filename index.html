@@ -538,12 +538,14 @@ h1,h2,h3{text-wrap:balance}
     if(!etapa.value)marca(etapa,'a etapa');
     if(falta.length){er.textContent='Falta preencher: '+falta.join(', ')+'.';prim.focus();return;}
     er.textContent='';
+    if(f.dataset.enviando)return; f.dataset.enviando='1'; setTimeout(function(){delete f.dataset.enviando;},2000); /* clique duplo não abre duas abas */
     var m=['Olá! Vim pelo catálogo e quero agendar uma visita.','','*Nome:* '+nome.value.trim(),'*WhatsApp:* '+z.value,'*Unidade:* '+(unid?unid.value:f.dataset.unidade),'*Etapa:* '+etapa.value];
     if(idade.value.trim())m.push('*Idade da criança:* '+idade.value.trim());
     m.push('*Melhor período para visitar:* '+per.value);
     if(window.phTrack)phTrack('visita_enviada',{unidade:unid?unid.value:f.dataset.unidade,etapa:etapa.value});
     var url=zap(m.join('\n'));
-    var w=window.open(url,'_blank','noopener'); if(!w)location.href=url;
+    /* Sem 'noopener' nas features: com ele, window.open sempre devolve null e a aba atual também iria para o WhatsApp. */
+    var w=window.open(url,'_blank'); if(w){try{w.opener=null;}catch(_){}}else location.href=url;
   });
 
   /* Eli */
