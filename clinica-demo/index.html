@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atendimento das 23h47</title>
+<meta name="description" content="Demonstração: paciente manda áudio no WhatsApp com a clínica fechada e a consulta é marcada na agenda.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product demo, calm and clear
+   IDEA a real night shift: the patient's WhatsApp beside the reception's agenda
+   PICTURE the live phone conversation and the live agenda, side by side
+   COLOUR graphite ground, white ink, green messages/confirmations, blue appointments, orange highlights
+   TYPE Figtree 800 display + Figtree text
+   LAYOUT laptop: title row with actions, then phone left and clinic board right; phone: title, actions, tabs Paciente/Clínica */
+:root{color-scheme:dark;--bg:#15181b;--panel:#1d2125;--panel2:#272c31;--line:#353b42;--ink:#f5f7f8;--muted:#aab3bb;--green:#35c97a;--gbub:#1d6a46;--blue:#5b93ff;--bsoft:rgba(91,147,255,.14);--orange:#ff9d42;--osoft:rgba(255,157,66,.15)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+a{color:var(--green)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.demo{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;background:var(--osoft);color:var(--orange);font-size:13px;font-weight:700;white-space:nowrap}
+.demo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;padding-block:22px 18px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.lead{margin:0;color:var(--muted);max-width:54ch}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:#5d6872}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--orange);border-color:var(--orange);color:#1b1206;font-weight:800;font-size:17px;padding:0 22px}
+.primary:hover:not(:disabled){background:#ffb067;border-color:#ffb067}
+.primary:disabled{background:var(--panel2);border-color:var(--line);color:var(--muted);opacity:1}
+.tabs{display:none}
+.stage{display:grid;gap:20px;padding-bottom:24px}
+.phone{background:#0d1012;border:1px solid var(--line);border-radius:30px;padding:10px}
+.screen{border-radius:22px;overflow:hidden;background:#101417;display:flex;flex-direction:column;height:660px}
+.sbar{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:13px;font-weight:700;background:var(--panel)}
+.chead{display:flex;align-items:center;gap:10px;padding:6px 12px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gbub);flex:none}
+.cname{font-weight:700;line-height:1.2}
+.csub{font-size:13px;color:var(--muted)}
+.csub.typing{color:var(--green);font-weight:600}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.035) 1px,transparent 0) 0 0/18px 18px,#101417}
+.cfoot{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--panel);border-top:1px solid var(--line)}
+.fake{flex:1;padding:9px 14px;border-radius:99px;background:var(--panel2);color:var(--muted);font-size:14px}
+.hint{margin:auto;max-width:250px;text-align:center;color:var(--muted);font-size:14px}
+.m{max-width:86%;padding:8px 10px 5px;border-radius:12px;font-size:15px;line-height:1.4}
+.in{align-self:flex-start;background:var(--panel2);border-top-left-radius:4px}
+.out{align-self:flex-end;background:var(--gbub);border-top-right-radius:4px}
+.tm{display:flex;justify-content:flex-end;align-items:center;gap:4px;font-size:13px;color:rgba(255,255,255,.62);margin-top:2px}
+.out .tm svg{color:#7fd6ff}
+.chip{align-self:center;font-size:13px;color:var(--muted);background:var(--panel);padding:3px 10px;border-radius:8px}
+.chip.rem{color:var(--orange);background:var(--osoft);font-weight:600}
+.aud{display:flex;align-items:center;gap:10px;width:236px;max-width:100%}
+.play{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.wave{flex:1;display:flex;align-items:center;gap:2px;height:30px}
+.wave i{flex:1;background:rgba(255,255,255,.5);border-radius:2px}
+.wave i.lit{background:#9ff0c4}
+.dur{font-size:13px;font-variant-numeric:tabular-nums}
+.opts{align-self:flex-start;display:flex;gap:8px;flex-wrap:wrap}
+.slot{min-height:46px;min-width:100px;padding:0 18px;border-radius:12px;border:1.5px solid var(--green);background:rgba(53,201,122,.06);color:var(--green);font-weight:800;font-size:17px}
+.slot:hover:not(:disabled){background:rgba(53,201,122,.16)}
+.slot.chosen{background:var(--green);color:#06210f;opacity:1}
+.slot:disabled{cursor:default}
+.slot:disabled:not(.chosen){opacity:.35}
+.ct{display:flex;align-items:center;gap:8px;font-size:16px}
+.cdate{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.steps{list-style:none;margin:10px 0 2px;padding:0;display:grid;gap:7px}
+.steps li{display:flex;gap:9px;align-items:center;color:var(--muted)}
+.steps li.ok{color:var(--ink)}
+.ck{width:20px;height:20px;border-radius:50%;border:1.5px solid #4a535c;display:grid;place-items:center;flex:none}
+.ok .ck{background:var(--green);border-color:var(--green)}
+.loc{padding:4px 4px 5px;width:250px}
+.loc svg{display:block;width:100%;height:auto;border-radius:9px;margin-bottom:6px}
+.loc b,.loc span,.loc a{display:block;padding-inline:6px}
+.loc span{color:var(--muted);font-size:14px}
+.loc a{font-weight:700;margin-top:4px}
+.new{animation:pop .3s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.board{display:grid;gap:16px}
+.col{display:grid;gap:16px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card h2{font-size:19px;margin:0;letter-spacing:-.01em}
+.sub{font-size:14px;color:var(--muted);margin:2px 0 12px}
+.status{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#6b747c}
+.ev{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0;padding-top:4px}
+.ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center}
+.i-g{background:rgba(53,201,122,.16);color:var(--green)}
+.i-o{background:var(--osoft);color:var(--orange)}
+.i-b{background:var(--bsoft);color:var(--blue)}
+.ev b{display:block}
+.meta{display:block;font-size:14px;color:var(--muted)}
+.quote{display:block;margin:6px 0 0;padding:9px 12px;background:var(--panel2);border-radius:10px;quotes:"“" "”"}
+.flag{display:inline-flex;gap:6px;align-items:center;margin:9px 0 3px;padding:4px 11px;border-radius:99px;background:var(--orange);color:#1b1206;font-weight:800;font-size:13px}
+.shim{display:block;color:var(--orange);font-size:14px;animation:blink 1s ease-in-out infinite alternate}
+@keyframes blink{to{opacity:.4}}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--panel2);color:var(--muted)}
+.pill.ok{background:rgba(53,201,122,.16);color:var(--green)}
+.empty{color:var(--muted);font-size:15px;padding:6px 0}
+.ag{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.hr{font-weight:700;font-variant-numeric:tabular-nums;padding-top:11px;white-space:nowrap}
+.sc{border-radius:10px;padding:9px 12px;min-height:46px;display:flex;flex-direction:column;justify-content:center}
+.busy{background:var(--bsoft);box-shadow:inset 3px 0 0 var(--blue)}
+.mine{background:rgba(91,147,255,.3)}
+.free{border:1px dashed #46505a;color:var(--muted)}
+.offered{border:1.5px solid var(--orange);background:var(--osoft);color:var(--ink);font-weight:600}
+.tag{color:var(--orange);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px}
+.madtop{display:flex;align-items:flex-end;gap:14px;margin:6px 0 12px}
+.big{font-size:68px;font-weight:800;line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bump{animation:bump .7s ease-out}
+@keyframes bump{30%{transform:scale(1.25);color:var(--green)}}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:var(--panel2)}
+.mlist li.me{background:rgba(53,201,122,.14)}
+.mlist .meta{font-size:13px}
+.when{flex:none;font-weight:800;color:var(--blue);white-space:nowrap}
+details summary{cursor:pointer;font-weight:700;min-height:28px}
+.fields{display:grid;gap:10px;margin-top:12px}
+.fields label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.fields input{font:inherit;font-size:16px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.foot{color:var(--muted);font-size:14px;padding-block:8px 32px}
+@media(min-width:900px){.stage{grid-template-columns:minmax(330px,390px) minmax(0,1fr);align-items:start}}
+@media(min-width:1180px){.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:899px){
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.tab{min-height:44px;border:0;border-radius:10px;background:transparent;font-weight:700;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px}
+.tab[aria-selected=true]{background:var(--panel2);color:var(--ink)}
+.tab .dot{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+main[data-tab=pac] #pane-cli,main[data-tab=cli] #pane-pac{display:none}
+.phone{border:0;padding:0;background:none}
+.screen{height:min(660px,calc(100svh - 96px));min-height:480px;border-radius:18px;border:1px solid var(--line)}
+}
+@media(max-width:600px){
+.hero{padding-block:18px 14px}
+.actions{width:100%}
+.primary{flex:1 1 100%}
+.actions .btn:not(.primary){flex:1 1 0;padding:6px 10px;font-size:15px;white-space:normal;line-height:1.2}
+.top .brand span{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#35c97a"/><path d="M12 5.2c-1.4 0-2.2.6-3.3.6S6.9 5.1 6 5.6C4.6 6.4 4.7 8.5 5.3 10.4c.5 1.6.7 3.2 1 5.1.2 1.4.7 2.9 1.6 2.9 1 0 1.2-1.8 1.6-3.2.3-1 .7-1.6 1.4-1.6h2.2c.7 0 1.1.6 1.4 1.6.4 1.4.6 3.2 1.6 3.2.9 0 1.4-1.5 1.6-2.9.3-1.9.5-3.5 1-5.1.6-1.9.7-4-.7-4.8-.9-.5-1.8.2-2.7.2S13.4 5.2 12 5.2z" fill="#0d2a1b"/></svg>
+    <span id="brandName">Clínica Ipê</span>
+  </div>
+  <span class="demo">Modo demonstração</span>
+</header>
+
+<section class="wrap hero">
+  <div>
+    <h1>Atendimento das 23h47</h1>
+    <p class="lead">A paciente manda um áudio com a clínica fechada. Veja ao mesmo tempo a conversa no WhatsApp e a agenda da recepção.</p>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="start">Testar atendimento das 23h47</button>
+    <button class="btn" id="remind" disabled title="Disponível depois que a consulta for marcada">Simular lembrete</button>
+    <button class="btn" id="reset">Reiniciar demonstração</button>
+  </div>
+</section>
+
+<main class="wrap" id="main" data-tab="pac">
+  <div class="tabs" role="tablist" aria-label="Lado do atendimento">
+    <button class="tab" role="tab" id="tab-pac" aria-controls="pane-pac" aria-selected="true">Paciente<span class="dot" hidden></span></button>
+    <button class="tab" role="tab" id="tab-cli" aria-controls="pane-cli" aria-selected="false">Clínica<span class="dot" hidden></span></button>
+  </div>
+  <div class="stage">
+    <section id="pane-pac" class="phone" aria-label="WhatsApp da paciente">
+      <div class="screen">
+        <div class="sbar"><span>23:47</span><span>WhatsApp</span></div>
+        <div class="chead">
+          <div class="av"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.2c-1.4 0-2.2.6-3.3.6S6.9 5.1 6 5.6C4.6 6.4 4.7 8.5 5.3 10.4c.5 1.6.7 3.2 1 5.1.2 1.4.7 2.9 1.6 2.9 1 0 1.2-1.8 1.6-3.2.3-1 .7-1.6 1.4-1.6h2.2c.7 0 1.1.6 1.4 1.6.4 1.4.6 3.2 1.6 3.2.9 0 1.4-1.5 1.6-2.9.3-1.9.5-3.5 1-5.1.6-1.9.7-4-.7-4.8-.9-.5-1.8.2-2.7.2S13.4 5.2 12 5.2z" fill="#fff"/></svg></div>
+          <div><div class="cname" id="chatName">Clínica Ipê</div><div class="csub" id="csub">fechada agora · abre às 7h30</div></div>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="cfoot"><span class="fake">Mensagem</span><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="#aab3bb" stroke-width="2" stroke-linecap="round"/></svg></div>
+      </div>
+    </section>
+
+    <section id="pane-cli" class="board" aria-label="Painel da clínica">
+      <div class="col">
+        <div class="card">
+          <h2>Mensagens da noite</h2>
+          <p class="sub"><span class="status">Clínica fechada · atendimento automático ligado</span></p>
+          <div id="evs" aria-live="polite"></div>
+        </div>
+        <div class="card">
+          <h2>Agendadas de madrugada</h2>
+          <div class="madtop"><span class="big" id="madN">2</span><span class="meta">consultas marcadas sem ninguém na recepção</span></div>
+          <ul class="mlist" id="madL"></ul>
+        </div>
+      </div>
+      <div class="col">
+        <div class="card">
+          <h2>Agenda de amanhã</h2>
+          <p class="sub" id="agDay"></p>
+          <div class="legend"><span><i style="background:var(--blue)"></i>Consulta</span><span><i style="background:var(--orange)"></i>Oferecido agora</span><span><i style="border:1px dashed #6b747c"></i>Livre</span></div>
+          <div class="ag" id="ag"></div>
+        </div>
+        <details class="card" id="cfg">
+          <summary>Endereço e mapa enviados à paciente</summary>
+          <div class="fields">
+            <label for="fNome">Nome da clínica<input id="fNome" autocomplete="organization"></label>
+            <label for="fEnd">Endereço<input id="fEnd" autocomplete="street-address"></label>
+            <label for="fMapa">Link do mapa (deixe vazio para gerar pelo endereço)<input id="fMapa" inputmode="url" placeholder="https://maps.app.goo.gl/..."></label>
+            <div><button class="btn" id="cfgReset" type="button">Voltar ao padrão</button></div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+</main>
+
+<p class="wrap foot">Dados fictícios. Nenhum áudio é gravado e nenhuma mensagem é enviada de verdade.</p>
+
+<script>
+{
+const CONFIG = { nome: 'Clínica Ipê', endereco: 'Rua Exemplo, 123, sala 4 · Centro', mapa: '' };
+const KEY = 'odonto-demo-v1', KEYCFG = 'odonto-demo-cfg-v1';
+const PAC = { nome: 'Ana Beatriz', curto: 'Ana', fone: '(11) 90000-0000' };
+const TRANSC = 'Boa noite, estou com dor de dente. Tem algum horário amanhã cedo?';
+const AGENDA = [
+  { h: '07:30', quem: 'Juliana R.', o: 'Avaliação', mad: '01h12' },
+  { h: '08:00' },
+  { h: '08:45', quem: 'Pedro A.', o: 'Retorno' },
+  { h: '09:30' },
+  { h: '10:15', quem: 'Marcos T.', o: 'Canal, 2ª sessão', mad: '05h40' },
+  { h: '11:00', quem: 'Helena C.', o: 'Limpeza' },
+  { h: '14:00' },
+  { h: '15:30', quem: 'Rafael N.', o: 'Clareamento' }
+];
+const ORDER = ['idle', 'audio', 'transcribed', 'offered', 'booked'];
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const lab = h => { const [a, b] = h.split(':'); return (+a) + 'h' + (b === '00' ? '' : b); };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? { ...d, ...v } : { ...d }; } catch (e) { return { ...d }; } };
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const fresh = () => ({ stage: 'idle', booking: null, reminder: false });
+const offer = () => AGENDA.filter(r => !r.quem).map(r => r.h).slice(0, 2);
+const amanha = () => { const d = new Date(); d.setDate(d.getDate() + 1); return d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); };
+
+let S = load(KEY, fresh());
+if (!ORDER.includes(S.stage) || (S.stage === 'booked') !== !!S.booking || (S.booking && !offer().includes(S.booking.h))) S = fresh();
+let C = load(KEYCFG, CONFIG);
+const ui = { typing: false, steps: 3, run: 0, tab: 'pac', justBooked: false, madN: null };
+const save = () => store(KEY, S);
+const at = st => ORDER.indexOf(S.stage) >= ORDER.indexOf(st);
+const mapUrl = () => { const u = String(C.mapa || '').trim(); return /^https?:\/\//i.test(u) ? u : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(C.endereco); };
+
+let sd = 7; const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+const WAVE = Array.from({ length: 30 }, (_, i) => Math.round(22 + 70 * Math.abs(Math.sin(i * .62)) * (.45 + rnd() * .55)));
+const TICK = '<svg width="16" height="11" viewBox="0 0 16 11" aria-label="lida"><path d="M1 6l3 3 6-7M6.5 9.2l.8.8 6.7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CK = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.3 2.3 4.7-5" fill="none" stroke="#06210f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PLAY = '<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.5v13L13 8z" fill="#fff"/></svg>';
+const ic = p => `<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I = {
+  mic: ic('<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/>'),
+  txt: ic('<path d="M4 6h16M4 12h16M4 18h10"/>'),
+  cal: ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
+  ok: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  bell: ic('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/>'),
+  flag: '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5" fill="#1b1206" stroke="#1b1206" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
+const MAP = '<svg viewBox="0 0 240 104" aria-hidden="true"><rect width="240" height="104" fill="#24302b"/><g stroke="#33413b" stroke-width="7"><path d="M32 0v104M100 0v104M176 0v104M0 30h240"/></g><g stroke="#3d4c46" stroke-width="2"><path d="M64 0v104M140 0v104M210 0v104M0 54h240M0 88h240"/></g><path d="M0 74C60 62 92 92 150 76S216 60 240 66" stroke="#2c5877" stroke-width="9" fill="none"/><path d="M120 18c-9 0-16 7-16 16 0 12 16 28 16 28s16-16 16-28c0-9-7-16-16-16z" fill="#ff9d42"/><circle cx="120" cy="34" r="6" fill="#1b1206"/></svg>';
+const STEPS = ['Consulta confirmada', 'Dados registrados', 'Localização enviada'];
+
+function chatMsgs() {
+  if (S.stage === 'idle') return [{ id: 'hint', c: 'hint', h: 'A conversa da paciente aparece aqui. Comece pelo botão laranja.' }];
+  const t = (x, read) => `<span class="tm">${x}${read ? TICK : ''}</span>`;
+  const b = S.booking, m = [];
+  m.push({ id: 'd', c: 'chip', h: 'Hoje' });
+  m.push({ id: 'a', c: 'm out', h: `<div class="aud"><button class="play" type="button" aria-label="Ouvir áudio fictício de 18 segundos">${PLAY}</button><div class="wave">${WAVE.map(v => `<i style="height:${v}%"></i>`).join('')}</div><span class="dur">0:18</span></div>${t('23:47', true)}` });
+  if (at('offered')) {
+    m.push({ id: 'g', c: 'm in', h: `Boa noite, ${PAC.curto}! Aqui é o atendimento da ${esc(C.nome)}. Sinto muito pela dor.${t('23:47')}` });
+    const o = offer();
+    m.push({ id: 'o', c: 'm in', h: `Tenho ${lab(o[0])} ou ${lab(o[1])} amanhã. Qual prefere?${t('23:47')}` });
+    m.push({ id: 'op', c: 'opts', h: o.map(h => `<button class="slot${b && b.h === h ? ' chosen' : ''}" type="button" data-slot="${h}"${b ? ' disabled' : ''} aria-label="Escolher ${lab(h)}">${lab(h)}</button>`).join('') });
+  }
+  if (b) {
+    m.push({ id: 'p', c: 'm out', h: `${lab(b.h)}${t(b.em.replace('h', ':'), true)}` });
+    m.push({ id: 'cf', c: 'm in', h: `<b class="ct">Tudo certo, ${PAC.curto}!</b><span class="cdate">${esc(cap(b.dia))}, às ${lab(b.h)}</span><ul class="steps">${STEPS.map((s, i) => `<li class="${i < ui.steps ? 'ok' : ''}"><span class="ck">${i < ui.steps ? CK : ''}</span>${s}</li>`).join('')}</ul>${t(b.em.replace('h', ':'))}` });
+    if (ui.steps >= 3) m.push({ id: 'lc', c: 'm in loc', h: `${MAP}<b>${esc(C.nome)}</b><span>${esc(C.endereco)}</span><a href="${esc(mapUrl())}" target="_blank" rel="noopener">Abrir no mapa</a>${t(b.em.replace('h', ':'))}` });
+    if (S.reminder) {
+      m.push({ id: 'dv', c: 'chip rem', h: 'Simulação · 1 dia antes da consulta' });
+      m.push({ id: 'rm', c: 'm in', h: `Oi, ${PAC.curto}! Lembrete da ${esc(C.nome)}: sua consulta é amanhã, ${esc(b.dia)}, às <b>${lab(b.h)}</b>.<br>Endereço: ${esc(C.endereco)}.<br>Responda <b>1</b> para confirmar ou <b>2</b> para remarcar.${t('10:00')}` });
+    }
+  }
+  return m;
+}
+
+function evs() {
+  if (S.stage === 'idle') return [{ id: 'e0', c: 'empty', h: 'Nenhuma mensagem desde as 19h, quando a recepção fechou. Toque em <b>Testar atendimento das 23h47</b> para simular a mensagem da noite.' }];
+  const b = S.booking, e = [];
+  e.push({ id: 'e1', c: 'ev', h: `<span class="ico i-g">${I.mic}</span><div><b>Áudio recebido</b><span class="meta">${PAC.nome} · ${PAC.fone} · 0:18 · 23:47</span>${S.stage === 'audio' ? '<span class="shim">Transcrevendo o áudio…</span>' : ''}</div>` });
+  if (at('transcribed')) e.push({ id: 'e2', c: 'ev', h: `<span class="ico i-o">${I.txt}</span><div><b>Transcrição</b><q class="quote">${TRANSC}</q><span class="flag">${I.flag}Relato de dor</span><span class="meta">Equipe avisada para dar prioridade no início do expediente.</span></div>` });
+  if (ui.typing || at('offered')) e.push({ id: 'e3', c: 'ev', h: `<span class="ico i-b">${I.cal}</span><div><b>${at('offered') ? 'Horários enviados à paciente' : 'Consultando a agenda…'}</b><span class="meta">${at('offered') ? `Primeiros livres amanhã: ${offer().map(lab).join(' e ')} · 23:47` : 'Procurando os primeiros horários livres de amanhã cedo'}</span></div>` });
+  if (b) e.push({ id: 'e4', c: 'ev', h: `<span class="ico i-g">${I.ok}</span><div><b>Consulta marcada · amanhã, ${lab(b.h)}</b><span class="meta">${PAC.nome} · motivo: dor de dente · ${b.em}</span><span class="pills">${STEPS.map((s, i) => `<span class="pill${i < ui.steps ? ' ok' : ''}">${s}</span>`).join('')}</span></div>` });
+  if (b && S.reminder) e.push({ id: 'e5', c: 'ev', h: `<span class="ico i-o">${I.bell}</span><div><b>Lembrete simulado</b><span class="meta">Mensagem de 1 dia antes, com o horário escolhido: ${lab(b.h)}</span></div>` });
+  return e;
+}
+
+function patch(box, items, anim) {
+  const old = new Map([...box.children].map(el => [el.dataset.id, el]));
+  let added = false, prev = null;
+  items.forEach(it => {
+    let el = old.get(it.id);
+    if (el) {
+      old.delete(it.id);
+      if (el._h !== it.h || el._c !== it.c) { el.className = it.c; el.innerHTML = it.h; }
+    } else {
+      el = document.createElement('div');
+      el.dataset.id = it.id; el.className = it.c + (anim ? ' new' : ''); el.innerHTML = it.h; added = true;
+    }
+    el._h = it.h; el._c = it.c;
+    const want = prev ? prev.nextSibling : box.firstChild;
+    if (el !== want) box.insertBefore(el, want);
+    prev = el;
+  });
+  old.forEach(el => el.remove());
+  return added;
+}
+
+function agenda() {
+  const of = at('offered') && !S.booking ? offer() : [];
+  return AGENDA.map(r => {
+    const mine = S.booking && S.booking.h === r.h;
+    let cls = 'sc free', body = 'Livre';
+    if (r.quem) { cls = 'sc busy'; body = `<b>${r.quem}</b><span class="meta">${r.o}${r.mad ? ` · <span class="tag">agendou às ${r.mad}</span>` : ''}</span>`; }
+    else if (mine) { cls = 'sc busy mine' + (ui.justBooked ? ' new' : ''); body = `<b>${PAC.nome}</b><span class="meta">Dor de dente · <span class="tag">agendou às ${S.booking.em}</span></span>`; }
+    else if (of.includes(r.h)) { cls = 'sc offered'; body = 'Livre · oferecido à paciente'; }
+    return `<div class="row" data-h="${r.h}"><span class="hr">${lab(r.h)}</span><div class="${cls}">${body}</div></div>`;
+  }).join('');
+}
+
+const mad = () => [...AGENDA.filter(r => r.mad).map(r => ({ n: r.quem, em: r.mad, h: r.h })), ...(S.booking ? [{ n: PAC.nome, em: S.booking.em, h: S.booking.h, me: 1 }] : [])];
+
+function setDot(tab, on) { const d = $('#tab-' + tab + ' .dot'); if (d) d.hidden = !on; }
+function setTab(t) {
+  ui.tab = t; $('#main').dataset.tab = t;
+  ['pac', 'cli'].forEach(x => $('#tab-' + x).setAttribute('aria-selected', String(x === t)));
+  setDot(t, false);
+}
+
+function render(anim) {
+  const chat = $('#chat');
+  const added = patch(chat, chatMsgs(), anim);
+  if (added) requestAnimationFrame(() => { chat.scrollTop = chat.scrollHeight; });
+  const csub = $('#csub');
+  csub.textContent = ui.typing ? 'digitando…' : 'fechada agora · abre às 7h30';
+  csub.classList.toggle('typing', ui.typing);
+  const evAdded = patch($('#evs'), evs(), anim);
+  $('#ag').innerHTML = agenda();
+  const list = mad();
+  const n = $('#madN');
+  if (ui.madN !== null && list.length !== ui.madN && anim) { n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); }
+  ui.madN = list.length; n.textContent = list.length;
+  $('#madL').innerHTML = list.map(x => `<li class="${x.me ? 'me' : ''}"><div><b>${x.n}</b><span class="meta">agendou às ${x.em}</span></div><span class="when">${lab(x.h)}</span></li>`).join('');
+  const st = $('#start');
+  st.disabled = S.stage !== 'idle';
+  st.textContent = S.stage === 'idle' ? 'Testar atendimento das 23h47' : S.booking ? 'Atendimento concluído' : 'Atendimento em andamento…';
+  $('#remind').disabled = !S.booking;
+  $('#agDay').textContent = cap(S.booking ? S.booking.dia : amanha());
+  $('#brandName').textContent = C.nome; $('#chatName').textContent = C.nome;
+  if (anim && added && ui.tab !== 'pac') setDot('pac', true);
+  if (anim && evAdded && ui.tab !== 'cli') setDot('cli', true);
+}
+
+async function run() {
+  const tok = ++ui.run, alive = () => tok === ui.run;
+  if (S.stage === 'idle') { S.stage = 'audio'; save(); render(true); await sleep(1600); if (!alive()) return; }
+  if (S.stage === 'audio') { S.stage = 'transcribed'; save(); render(true); await sleep(1300); if (!alive()) return; }
+  if (S.stage === 'transcribed') { ui.typing = true; render(true); await sleep(1300); if (!alive()) return; ui.typing = false; S.stage = 'offered'; save(); render(true); }
+}
+
+async function book(h) {
+  if (S.booking || S.stage !== 'offered' || !offer().includes(h)) return;
+  S.booking = { h, em: '23h48', dia: amanha() }; S.stage = 'booked'; save();
+  const tok = ++ui.run; ui.steps = 0; ui.justBooked = true; render(true);
+  for (let i = 1; i <= 3; i++) { await sleep(i === 1 ? 700 : 600); if (tok !== ui.run) return; ui.steps = i; render(true); ui.justBooked = false; }
+}
+
+function playAudio(btn) {
+  const bars = [...btn.parentNode.querySelectorAll('.wave i')];
+  if (btn._t) { clearInterval(btn._t); btn._t = null; bars.forEach(b => b.classList.remove('lit')); return; }
+  let i = 0;
+  btn._t = setInterval(() => { if (i < bars.length) bars[i++].classList.add('lit'); else { clearInterval(btn._t); btn._t = null; setTimeout(() => bars.forEach(b => b.classList.remove('lit')), 600); } }, 150);
+}
+
+$('#chat').addEventListener('click', e => {
+  const s = e.target.closest('[data-slot]');
+  if (s) { book(s.dataset.slot); return; }
+  const p = e.target.closest('.play');
+  if (p) playAudio(p);
+});
+$('#start').addEventListener('click', () => {
+  if (S.stage !== 'idle') return;
+  setTab('pac'); run();
+  if (window.innerWidth < 900) $('.tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('#remind').addEventListener('click', () => {
+  if (!S.booking) return;
+  S.reminder = true; save(); setTab('pac'); render(true);
+  const chat = $('#chat'); requestAnimationFrame(() => { chat.scrollTop = chat.scrollHeight; });
+  if (window.innerWidth < 900) $('.tabs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$('#reset').addEventListener('click', () => {
+  ui.run++; ui.typing = false; ui.steps = 3; ui.justBooked = false; ui.madN = null;
+  S = fresh(); save(); $('#chat').innerHTML = ''; $('#evs').innerHTML = '';
+  setDot('pac', false); setDot('cli', false); setTab('pac'); render(false);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.addEventListener('animationend', e => { if (e.target.classList) e.target.classList.remove('new'); });
+$('#tab-pac').addEventListener('click', () => setTab('pac'));
+$('#tab-cli').addEventListener('click', () => setTab('cli'));
+
+const F = { fNome: 'nome', fEnd: 'endereco', fMapa: 'mapa' };
+const fillCfg = () => Object.entries(F).forEach(([id, k]) => { $('#' + id).value = C[k]; });
+Object.entries(F).forEach(([id, k]) => $('#' + id).addEventListener('input', e => {
+  if (k !== 'mapa' && !e.target.value.trim()) return;
+  C[k] = e.target.value; store(KEYCFG, C); render(false);
+}));
+$('#cfgReset').addEventListener('click', () => { C = { ...CONFIG }; store(KEYCFG, C); fillCfg(); render(false); });
+
+fillCfg();
+render(false);
+if (S.stage === 'audio' || S.stage === 'transcribed') run();
+}
+</script>
+</body>
+</html>

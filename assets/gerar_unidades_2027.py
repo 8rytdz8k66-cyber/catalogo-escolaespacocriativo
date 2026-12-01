@@ -210,7 +210,7 @@ def gerar(chave, u):
         s = troca(s, '<div class="ecards">', '<div class="ecards tres">')
 
     # Caminhos relativos para a subpasta
-    s = s.replace('src="img/', 'src="../img/').replace("url(fonts/", "url(../fonts/")
+    s = s.replace('src="img/', 'src="../img/').replace("url(fonts/", "url(../fonts/").replace('src="assets/', 'src="../assets/')
     s = s.replace('href="img/', 'href="../img/').replace("this.src='img/", "this.src='../img/")
     assert '"img/' not in s and "'img/" not in s and "(fonts/" not in s
 

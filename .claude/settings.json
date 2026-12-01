@@ -1,0 +1,20 @@
+{
+  "enabledPlugins": {
+    "agent-skills@addy-agent-skills": true,
+    "claude-ads@ai-marketing-hub-claude-ads": true
+  },
+  "extraKnownMarketplaces": {
+    "addy-agent-skills": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/addyosmani/agent-skills.git"
+      }
+    },
+    "ai-marketing-hub-claude-ads": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/AgriciDaniel/claude-ads.git"
+      }
+    }
+  }
+}
