@@ -30,4 +30,12 @@
    Para cada problema: arquivo e linha, correção proposta e um teste local que prove a correção.
 9. **Entender o código**: a ferramenta de grafo do vídeo ("Graphite") ainda não foi identificada com segurança; não instale nada com nome parecido. Use Grep e o agente Explore.
 
+## Campanhas (situação em 01/12/2026)
+
+- **PostHog** (conector do claude.ai, já ligado): projeto "Default project" (ID 684644). Até 01/12/2026 nunca recebeu eventos e não tem ações salvas; o site ainda não tem o código do PostHog. Use só leitura (`read-data-schema`, consultas) salvo pedido explícito. Antes de citar um evento, confirme com `read-data-schema`.
+- **Higgsfield** (preferido para imagens e vídeos): conecta como conector personalizado do claude.ai, URL `https://mcp.higgsfield.ai/mcp`, login pela tela do Higgsfield (exige assinatura paga). Teste sem custo: "qual meu saldo de créditos no Higgsfield?". Toda geração gasta créditos: peça autorização com o custo antes de gerar.
+- **OpenRouter** (alternativa): ainda sem conta configurada. Para imagens, modelos com saída de imagem, como `google/gemini-2.5-flash-image`; teste sem custo é listar `/api/v1/models`. Chave só pelo formulário de segredos do ambiente (host `openrouter.ai`). Peça autorização antes de gastar créditos.
+- **Claude Ads Skill**: há mais de um projeto com esse nome (o mais citado é AgriciDaniel/claude-ads). Não instale sem o link da publicação original confirmado pelo usuário.
+- Contas de anúncio reais (Meta, Google), publicação de campanha e mudança de orçamento: só com pedido separado e explícito.
+
 Enviar mensagens, publicar ou mexer em dados reais só quando o pedido autorizar.
