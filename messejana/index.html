@@ -523,6 +523,7 @@ h1,h2,h3{text-wrap:balance}
     var m=['Olá! Vim pelo site da Unidade Messejana e quero agendar uma visita.','','*Nome:* '+nome.value.trim(),'*WhatsApp:* '+z.value,'*Unidade:* '+(unid?unid.value:f.dataset.unidade),'*Etapa:* '+etapa.value];
     if(idade.value.trim())m.push('*Idade da criança:* '+idade.value.trim());
     m.push('*Melhor período para visitar:* '+per.value);
+    if(window.phTrack)phTrack('visita_enviada',{unidade:unid?unid.value:f.dataset.unidade,etapa:etapa.value});
     var url=zap(m.join('\n'));
     var w=window.open(url,'_blank','noopener'); if(!w)location.href=url;
   });
@@ -570,5 +571,6 @@ h1,h2,h3{text-wrap:balance}
   setTimeout(function(){if(caixa.hidden&&!iniciou)balao.hidden=false;},6000);
 })();
 </script>
+<script src="../assets/ph.js" defer></script>
 </body>
 </html>
